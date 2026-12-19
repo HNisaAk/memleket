@@ -1,0 +1,113 @@
+export const DISTRICTS = [
+  {
+    id: 'iskenderun',
+    name: 'İskenderun',
+    x: 138,
+    y: 128,
+    price: 0,
+    tax: 0,
+    reqKg: 0,
+    bonus: 'Karma Başlangıç (Zeytin & Narenciye)',
+    unlockedByDefault: true,
+    muhtarBonus: '+%5 Genel Satış Desteği',
+  },
+  {
+    id: 'erzin',
+    name: 'Erzin',
+    x: 185,
+    y: 38,
+    price: 10000,
+    tax: 400,
+    reqKg: 100,
+    bonus: 'Narenciye Cenneti (+%25 Portakal/Mandalina)',
+    unlockedByDefault: false,
+    muhtarBonus: '+%8 Narenciye Taban Fiyatı',
+  },
+  {
+    id: 'dortyol',
+    name: 'Dörtyol',
+    x: 170,
+    y: 80,
+    price: 12000,
+    tax: 500,
+    reqKg: 150,
+    bonus: 'Portakal & Mandalina Üssü (+%30 Verim)',
+    unlockedByDefault: false,
+    muhtarBonus: '+%10 Narenciye İhracat Desteği',
+  },
+  {
+    id: 'arsuz',
+    name: 'Arsuz',
+    x: 102,
+    y: 178,
+    price: 8000,
+    tax: 350,
+    reqKg: 80,
+    bonus: 'Düşük Don Riski & Sahil Bahçesi',
+    unlockedByDefault: false,
+    muhtarBonus: '-%20 Sulama Gideri',
+  },
+  {
+    id: 'samandag',
+    name: 'Samandağ',
+    x: 122,
+    y: 256,
+    price: 12000,
+    tax: 500,
+    reqKg: 180,
+    bonus: 'Coğrafi İşaretli Samandağ Biberi (+%35)',
+    unlockedByDefault: false,
+    muhtarBonus: '+%10 Salça Taban Fiyatı',
+  },
+  {
+    id: 'antakya',
+    name: 'Antakya',
+    x: 222,
+    y: 206,
+    price: 16000,
+    tax: 700,
+    reqKg: 250,
+    bonus: 'Merkez Çarşı & Lojistik (-%15 Şoför Maliyeti)',
+    unlockedByDefault: false,
+    muhtarBonus: '+%6 Kooperatif Fiyatı',
+  },
+  {
+    id: 'altinozu',
+    name: 'Altınözü',
+    x: 278,
+    y: 266,
+    price: 15000,
+    tax: 600,
+    reqKg: 220,
+    bonus: 'Zeytin Başkenti (+%40 Zeytin & Yağ Verimi)',
+    unlockedByDefault: false,
+    muhtarBonus: '+%10 Zeytinyağı Taban Fiyatı',
+  },
+];
+
+export const WEATHER_POOL = [
+  { id: 'gunesli', label: 'Güneşli', icon: '☀️', temp: 28, effect: 'Normal büyüme, salça kurutmak için ideal.' },
+  { id: 'poyraz', label: 'Kavurucu Poyraz', icon: '🌬️', temp: 34, effect: 'Su kaybı artar; damla sulama hasarı önler.' },
+  { id: 'yagmur', label: 'Şiddetli Yağış', icon: '🌧️', temp: 18, effect: 'Açıkta kuruyan biber risk altında.' },
+  { id: 'don', label: 'Zirai Don', icon: '❄️', temp: -2, effect: 'Narenciyede %35 hasar riski! Rüzgar pervanesi veya sigorta korur.' },
+];
+
+export const BASE_PRICES = {
+  zeytin: { name: 'Zeytin', unit: 'kg', coop: 28, merchant: 32 },
+  narenciye: { name: 'Portakal / Mandalina', unit: 'kg', coop: 18, merchant: 21 },
+  biber: { name: 'Samandağ Biberi', unit: 'kg', coop: 24, merchant: 28 },
+  zeytinyagi: { name: 'Sızma Zeytinyağı', unit: 'L', coop: 140, merchant: 162 },
+  salca: { name: 'Biber Salçası', unit: 'kg', coop: 110, merchant: 128 },
+};
+
+export const UPGRADES = [
+  { id: 'makine', name: 'Titreşimli Zeytin Hasat Makinesi', desc: 'Zeytin hasadı +%60 verim', price: 8500 },
+  { id: 'cati', name: 'Salça Kurutma Çatısı', desc: 'Yağmur hasarını %50 azaltır', price: 4000 },
+  { id: 'pervane', name: 'Rüzgar Pervanesi', desc: 'Zirai don hasarını %70 önler', price: 6500 },
+  { id: 'sulama', name: 'Damla Sulama Sistemi', desc: 'Poyraz/sıcak etkisini önler', price: 5000 },
+];
+
+export const WORKERS = [
+  { id: 'ali', name: 'Mevsimlik İşçi: Ali', role: 'Hasat +%25', daily: 450 },
+  { id: 'kemal', name: 'Şoför: Kemal', role: 'Satış Fiyatı +%8', daily: 600 },
+];

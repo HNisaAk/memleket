@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Memleket | Tarım & Köy Yönetimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Giriş / Karakter Oluşturma Ekranı -->
+    <div id="auth-screen" class="auth-overlay">
+      <div class="auth-card">
+        <div class="auth-badge">Hatay • 7 İlçe</div>
+        <h1>Memleket</h1>
+        <p class="auth-sub">Zeytin, narenciye ve Samandağ biberi yetiştir; 7 ilçede muhtarlık yarışına katıl.</p>
+
+        <div class="auth-field">
+          <label for="player-name-input">Çiftçi Adın</label>
+          <input id="player-name-input" type="text" maxlength="20" placeholder="Örn: Nisa Ağa" />
+        </div>
+
+        <div class="auth-field">
+          <label>Karakterini Seç</label>
+          <div class="gender-row">
+            <button type="button" class="chip-btn active" data-avatar="kadin" id="avatar-kadin">👩 Kadın Çiftçi</button>
+            <button type="button" class="chip-btn" data-avatar="erkek" id="avatar-erkek">👨 Erkek Çiftçi</button>
+          </div>
+        </div>
+
+        <div class="auth-actions">
+          <button id="btn-auth-google" class="btn btn-olive">🔵 Google ile Giriş Yap</button>
+          <button id="btn-auth-start" class="btn btn-amber">Demo Olarak Hemen Oyna</button>
+        </div>
+        <p id="auth-status" class="auth-status"></p>
+      </div>
+    </div>
+
+    <!-- İlk Giriş Bilgilendirme (Nasıl Oynanır?) -->
+    <div id="tutorial-screen" class="auth-overlay hidden">
+      <div class="auth-card">
+        <div class="auth-badge">Kısa Rehber</div>
+        <h2 style="font-family:'Fredoka',sans-serif; margin:8px 0;">Nasıl Oynanır?</h2>
+        <ul style="padding-left:18px; font-size:13px; line-height:1.5; margin:0 0 14px;">
+          <li><strong>1. Hasat Et:</strong> <em>Bahçem</em> sekmesindeki zeytin, portakal ve biberlere dokunup ürün topla.</li>
+          <li><strong>2. İşle &amp; Sat:</strong> Ham ürünü <em>zeytinyağı</em> veya <em>salçaya</em> çevirip <em>Çarşı</em>'da daha kârlı sat.</li>
+          <li><strong>3. Havaya Dikkat:</strong> Üstteki 3 günlük tahmini takip et; zirai don öncesi sigorta veya pervane al.</li>
+          <li><strong>4. Arsa &amp; Muhtarlık:</strong> <em>Harita</em>'dan yeni ilçeler aç; her ilçede ayrı muhtarlık seçimine katıl.</li>
+          <li><strong>5. Komşular:</strong> Arkadaş koduyla birbirinizi ekleyip küçük hediye ve vadeli borç gönderebilirsiniz.</li>
+        </ul>
+        <button id="btn-close-tutorial" class="btn btn-green full-btn">Anladım, Başlayalım!</button>
+      </div>
+    </div>
+
+    <!-- Üst Durum Barı -->
+    <header class="top-bar">
+      <div class="player-pill">
+        <span id="hud-avatar" class="avatar-dot">👩</span>
+        <div class="player-meta">
+          <strong id="hud-name">Çiftçi</strong>
+          <small id="hud-district">İskenderun</small>
+        </div>
+      </div>
+
+      <div class="money-pill" id="money-pill">
+        <span>🪙</span>
+        <strong id="hud-money">12.450 TL</strong>
+      </div>
+
+      <div class="weather-pill" id="weather-pill">
+        <div id="hud-day">Gün 1 • Yaz</div>
+        <div id="hud-weather">☀️ 28°C</div>
+      </div>
+    </header>
+
+    <!-- Canlı Bildirim (Toast) -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Ana Sekme Alanı -->
+    <main class="main-view">
+      <!-- 1. BAHÇEM -->
+      <section id="tab-bahcem" class="tab-panel active">
+        <div class="garden-banner" id="garden-scene">
+          <div class="sky-layer" id="sky-layer"></div>
+          <div class="garden-hud">
+            <span class="badge" id="active-garden-badge">İskenderun Bahçesi</span>
+            <span class="badge weather-badge" id="forecast-badge">3 Günlük: ☀️ → 🌤️ → ☀️</span>
+          </div>
+
+          <div class="trees-row">
+            <button class="plot-btn" data-plot="zeytin" id="plot-zeytin">
+              <span class="plot-icon">🫒</span>
+              <span class="plot-label">Zeytin</span>
+              <span class="plot-bar"><i id="bar-zeytin"></i></span>
+              <span class="plot-status" id="status-zeytin">Hazır</span>
+            </button>
+
+            <button class="plot-btn" data-plot="narenciye" id="plot-narenciye">
+              <span class="plot-icon">🍊</span>
+              <span class="plot-label">Portakal / Mandalina</span>
+              <span class="plot-bar"><i id="bar-narenciye"></i></span>
+              <span class="plot-status" id="status-narenciye">Hazır</span>
+            </button>
+
+            <button class="plot-btn" data-plot="biber" id="plot-biber">
+              <span class="plot-icon">🌶️</span>
+              <span class="plot-label">Samandağ Biberi</span>
+              <span class="plot-bar"><i id="bar-biber"></i></span>
+              <span class="plot-status" id="status-biber">Hazır</span>
+            </button>
+          </div>
+
+          <div class="farmer-sprite" id="farmer-sprite">
+            <span id="sprite-emoji">👩</span>
+            <span class="sprite-tag" id="sprite-action">Dinleniyor</span>
+          </div>
+          <div id="floating-layer" class="floating-layer"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-title-row">
+            <h3>Depo & Üretim İşleme</h3>
+            <span class="mini-pill" id="hud-reputation">⭐ 0 İtibar</span>
+          </div>
+          <div class="inventory-grid" id="inventory-grid"></div>
+          <div class="process-row">
+            <button class="btn btn-olive" id="btn-make-oil">🫒 Zeytin → Zeytinyağı (10 kg → 3 L)</button>
+            <button class="btn btn-pepper" id="btn-make-paste">🌶️ Biber → Salça (10 kg → 4 kg)</button>
+          </div>
+          <button class="btn btn-amber full-btn" id="btn-next-day">⏭️ Sonraki Güne Geç (Hava & Büyüme)</button>
+        </div>
+      </section>
+
+      <!-- 2. HARİTA -->
+      <section id="tab-harita" class="tab-panel">
+        <div class="panel-card map-card">
+          <h3>Hatay İlçeleri Haritası</h3>
+          <p class="muted">Her ilçenin kendi muhtarı vardır. Asi Nehri Antakya'dan Samandağ'a akar.</p>
+          <div class="svg-map-wrap">
+            <svg id="hatay-map" viewBox="0 0 360 320" class="hatay-svg">
+              <path d="M0,0 L165,0 Q135,55 110,95 Q80,145 75,195 Q70,255 120,320 L0,320 Z" fill="#89C4D8" />
+              <path d="M165,0 L360,0 L360,320 L120,320 Q70,255 75,195 Q80,145 110,95 Q135,55 165,0 Z" fill="#DCE5C1" stroke="#8C9A67" stroke-width="2" />
+              <path d="M275,305 Q255,255 215,215 Q175,235 125,260" fill="none" stroke="#4FA4C4" stroke-width="5" stroke-linecap="round" />
+              <text x="165" y="255" font-size="9" fill="#2A6B84" font-weight="700">Asi Nehri</text>
+              <g id="map-pins"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="panel-card" id="district-detail-card"></div>
+      </section>
+
+      <!-- 3. ÇARŞI -->
+      <section id="tab-carsi" class="tab-panel">
+        <div class="subtab-row">
+          <button class="subtab-btn active" data-subtab="satis">Ürün Satışı</button>
+          <button class="subtab-btn" data-subtab="isci">İşçi & Ekipman</button>
+          <button class="subtab-btn" data-subtab="banka">Banka & Sigorta</button>
+        </div>
+
+        <div id="subtab-satis" class="subtab-panel active"></div>
+        <div id="subtab-isci" class="subtab-panel"></div>
+        <div id="subtab-banka" class="subtab-panel"></div>
+      </section>
+
+      <!-- 4. MEYDAN -->
+      <section id="tab-meydan" class="tab-panel">
+        <div class="panel-card">
+          <h3>Antakya & İlçe Meydanı</h3>
+          <p class="muted">Her ilçenin muhtarlığı başlangıçta boştur; seçilene kadar oyun yönetir.</p>
+          <label for="muhtar-district-select" class="small-label">İlçe Seç:</label>
+          <select id="muhtar-district-select" class="select-input"></select>
+        </div>
+        <div id="muhtar-panel" class="panel-card"></div>
+        <div id="persuade-panel" class="panel-card"></div>
+      </section>
+
+      <!-- 5. KOMŞULAR -->
+      <section id="tab-komsular" class="tab-panel">
+        <div class="panel-card">
+          <div class="card-title-row">
+            <h3>Komşular & İmece</h3>
+            <span class="code-pill" id="my-friend-code">Kod: HTY-0000</span>
+          </div>
+          <div class="add-friend-row">
+            <input id="friend-code-input" type="text" placeholder="Örn: HTY-1923" />
+            <button id="btn-add-friend" class="btn btn-green">Ekle</button>
+          </div>
+          <p class="muted small-text" id="multiplayer-mode-label">Mod: Yerel Demo (firebase.js ile canlı olur)</p>
+        </div>
+
+        <div class="panel-card">
+          <h3>Komşularım</h3>
+          <div id="friends-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Aktif Borç Senetleri & Hediyeler</h3>
+          <div id="transfers-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt Navigasyon (5'li Dokunulabilir Menü) -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="bahcem"><span>🏡</span><small>Bahçem</small></button>
+      <button class="nav-btn" data-tab="harita"><span>🗺️</span><small>Harita</small></button>
+      <button class="nav-btn" data-tab="carsi"><span>⚖️</span><small>Çarşı</small></button>
+      <button class="nav-btn" data-tab="meydan"><span>🏛️</span><small>Meydan</small></button>
+      <button class="nav-btn" data-tab="komsular"><span>🤝</span><small>Komşular</small></button>
+    </nav>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
